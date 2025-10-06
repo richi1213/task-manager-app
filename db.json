@@ -1,0 +1,12 @@
+{
+    "tasks": [
+        {
+            "id": 1,
+            "title": "Set up project structure",
+            "description": "Initialize a new React app and install all required dependencies.",
+            "completed": true,
+            "priority": "High",
+            "createdAt": "2025-09-15T10:00:00.000Z"
+        }
+    ]
+}
