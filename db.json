@@ -7,6 +7,158 @@
             "completed": true,
             "priority": "High",
             "createdAt": "2025-09-15T10:00:00.000Z"
+        },
+        {
+            "id": 2,
+            "title": "Configure JSON Server",
+            "description": "Set up json-server with a mock db.json file to simulate REST API endpoints.",
+            "completed": true,
+            "priority": "Medium",
+            "createdAt": "2025-09-16T09:00:00.000Z"
+        },
+        {
+            "id": 3,
+            "title": "Create Task List Component",
+            "description": "Build a reusable component to display all tasks fetched from the API.",
+            "completed": false,
+            "priority": "High",
+            "createdAt": "2025-09-17T11:30:00.000Z"
+        },
+        {
+            "id": 4,
+            "title": "Implement React Query",
+            "description": "Use React Query to manage server state and handle data fetching, caching, and syncing.",
+            "completed": false,
+            "priority": "High",
+            "createdAt": "2025-09-18T14:15:00.000Z"
+        },
+        {
+            "id": 5,
+            "title": "Build Create Task Modal",
+            "description": "Develop a modal form for adding new tasks with validation using React Hook Form and Zod.",
+            "completed": false,
+            "priority": "High",
+            "createdAt": "2025-09-19T16:00:00.000Z"
+        },
+        {
+            "id": 6,
+            "title": "Implement Update Functionality",
+            "description": "Allow editing of existing tasks through the same modal used for task creation.",
+            "completed": false,
+            "priority": "Medium",
+            "createdAt": "2025-09-20T10:45:00.000Z"
+        },
+        {
+            "id": 7,
+            "title": "Add Delete Confirmation Dialog",
+            "description": "Create a confirmation dialog that appears when deleting a task.",
+            "completed": true,
+            "priority": "Low",
+            "createdAt": "2025-09-21T09:00:00.000Z"
+        },
+        {
+            "id": 8,
+            "title": "Style Components with Tailwind CSS",
+            "description": "Apply Tailwind CSS utilities to style components consistently and responsively.",
+            "completed": false,
+            "priority": "High",
+            "createdAt": "2025-09-22T08:30:00.000Z"
+        },
+        {
+            "id": 9,
+            "title": "Add Priority Badge Component",
+            "description": "Display task priority as a colored badge (e.g., red for High, yellow for Medium, green for Low).",
+            "completed": false,
+            "priority": "Medium",
+            "createdAt": "2025-09-23T13:00:00.000Z"
+        },
+        {
+            "id": 10,
+            "title": "Implement Search Filter",
+            "description": "Add a search input field to filter tasks by title or description in real time.",
+            "completed": false,
+            "priority": "Medium",
+            "createdAt": "2025-09-24T11:00:00.000Z"
+        },
+        {
+            "id": 11,
+            "title": "Add Sorting by Date",
+            "description": "Allow users to sort the task list by creation date in ascending or descending order.",
+            "completed": true,
+            "priority": "Low",
+            "createdAt": "2025-09-25T09:20:00.000Z"
+        },
+        {
+            "id": 12,
+            "title": "Implement Optimistic Updates",
+            "description": "Ensure UI updates instantly on task changes, rolling back gracefully on API failure.",
+            "completed": false,
+            "priority": "High",
+            "createdAt": "2025-09-26T15:10:00.000Z"
+        },
+        {
+            "id": 13,
+            "title": "Add Completion Toggle",
+            "description": "Enable users to toggle task completion directly from the task list.",
+            "completed": false,
+            "priority": "Medium",
+            "createdAt": "2025-09-27T12:00:00.000Z"
+        },
+        {
+            "id": 14,
+            "title": "Improve Accessibility",
+            "description": "Add ARIA labels and keyboard navigation for better accessibility.",
+            "completed": true,
+            "priority": "Low",
+            "createdAt": "2025-09-28T09:00:00.000Z"
+        },
+        {
+            "id": 15,
+            "title": "Refactor Components",
+            "description": "Break down large components into smaller, maintainable pieces.",
+            "completed": false,
+            "priority": "Medium",
+            "createdAt": "2025-09-29T10:30:00.000Z"
+        },
+        {
+            "id": 16,
+            "title": "Add Empty State UI",
+            "description": "Display a friendly message or illustration when there are no tasks.",
+            "completed": true,
+            "priority": "Low",
+            "createdAt": "2025-09-30T14:00:00.000Z"
+        },
+        {
+            "id": 17,
+            "title": "Implement Error Notifications",
+            "description": "Show toast messages for API errors or validation issues.",
+            "completed": false,
+            "priority": "High",
+            "createdAt": "2025-10-01T08:45:00.000Z"
+        },
+        {
+            "id": 18,
+            "title": "Add Loading States",
+            "description": "Use skeletons or spinners to indicate loading during data fetch.",
+            "completed": true,
+            "priority": "Medium",
+            "createdAt": "2025-10-02T07:50:00.000Z"
+        },
+        {
+            "id": 19,
+            "title": "Implement Local Caching",
+            "description": "Leverage React Query’s cache to minimize unnecessary API requests.",
+            "completed": false,
+            "priority": "Medium",
+            "createdAt": "2025-10-03T10:15:00.000Z"
+        },
+        {
+            "id": 20,
+            "title": "Finalize Documentation",
+            "description": "Write a README file explaining how to install, run, and test the project.",
+            "completed": false,
+            "priority": "Low",
+            "createdAt": "2025-10-04T09:30:00.000Z"
         }
     ]
 }

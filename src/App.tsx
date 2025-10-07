@@ -1,11 +1,14 @@
-function App() {
+import { Layout } from "./components/layout/layout";
+import { TopPanel } from "./components/ui/top-panel";
+import { TaskTable } from "./components/ui/task-table";
+
+const App = () => {
   return (
-    <h1>
-      Hello world!
-    </h1>
+    <Layout>
+      <TopPanel />
+      <TaskTable />
+    </Layout>
+  );
+};
 
-
-  )
-}
-
-export default App
+export default App;
