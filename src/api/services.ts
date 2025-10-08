@@ -23,6 +23,7 @@ export async function getTask(id: number): Promise<Task> {
 
 export async function createTask(task: CreateTaskDto): Promise<Task> {
   try {
+    // await new Promise((resolve) => setTimeout(resolve, 2000));
     const taskWithDefaults = {
       ...task,
       createdAt: new Date().toISOString(),

@@ -6,7 +6,11 @@ interface SearchBarProps {
   placeholder?: string;
 }
 
-export const SearchBar = ({ value, onChange, placeholder = "Search tasks..." }: SearchBarProps) => {
+export const SearchBar = ({
+  value,
+  onChange,
+  placeholder = "Search tasks...",
+}: SearchBarProps) => {
   return (
     <div className="relative flex-1">
       <input

@@ -12,7 +12,8 @@ export const SortButton = ({ onSort, label = "Sort" }: SortButtonProps) => {
   const [sortOrder, setSortOrder] = useState<SortOrder>(null);
 
   const handleClick = () => {
-    const newOrder: SortOrder = sortOrder === null ? "asc" : sortOrder === "asc" ? "desc" : null;
+    const newOrder: SortOrder =
+      sortOrder === null ? "asc" : sortOrder === "asc" ? "desc" : null;
     setSortOrder(newOrder);
     onSort(newOrder);
   };

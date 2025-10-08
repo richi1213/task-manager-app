@@ -5,9 +5,14 @@ type ModalProps = PropsWithChildren & {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-}
+};
 
-export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children }) => {
+export const Modal: React.FC<ModalProps> = ({
+  isOpen,
+  onClose,
+  title,
+  children,
+}) => {
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === "Escape") {

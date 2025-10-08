@@ -31,7 +31,7 @@ export const TaskTable = () => {
         {table.getRowModel().rows.map((row) => (
           <tr
             key={row.id}
-            className="hover:bg-[var(--color-primary-dark)] text-white"
+            className="hover:bg-[var(--color-primary-dark)] text-white transition-colors duration-100"
           >
             {row.getVisibleCells().map((cell) => (
               <td
