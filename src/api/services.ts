@@ -23,7 +23,11 @@ export async function getTask(id: number): Promise<Task> {
 
 export async function createTask(task: CreateTaskDto): Promise<Task> {
   try {
-    const response = await apiClient.post<Task>("/tasks", task);
+    const taskWithDefaults = {
+      ...task,
+      createdAt: new Date().toISOString(),
+    };
+    const response = await apiClient.post<Task>("/tasks", taskWithDefaults);
     return response.data;
   } catch (error) {
     console.error("Failed to create task:", error);

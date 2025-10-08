@@ -9,6 +9,6 @@ export type Task = {
   createdAt: string;
 };
 
-export type CreateTaskDto = Omit<Task, "id"> &
-  Partial<Pick<Task, "completed" | "createdAt">>;
+export type CreateTaskDto = Omit<Task, "id" | "createdAt"> &
+  Partial<Pick<Task, "createdAt">>;
 export type UpdateTaskDto = Omit<Task, "id" | "createdAt">;

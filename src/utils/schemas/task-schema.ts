@@ -12,6 +12,7 @@ export const createTaskSchema = z.object({
     priority: z
         .enum(["Low", "Medium", "High"])
         .refine((val) => !!val, { message: "Priority is required" }),
+    completed: z.boolean(),
 });
 
 export type CreateTaskSchema = z.infer<typeof createTaskSchema>;

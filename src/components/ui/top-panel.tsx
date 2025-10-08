@@ -41,7 +41,7 @@ export const TopPanel = () => {
         onClose={() => setIsModalOpen(false)}
         title="Create New Task"
       >
-        <CreateTaskForm />
+        <CreateTaskForm onSuccess={() => setIsModalOpen(false)} />
       </Modal>
     </>
   );

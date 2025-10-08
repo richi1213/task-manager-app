@@ -5,18 +5,32 @@ import {
     createTaskSchema,
     type CreateTaskSchema,
 } from "../../../utils/schemas/task-schema";
+import { useCreateTask } from "../../../hooks/react-query/mutations/use-create-task";
 
-export const CreateTaskForm = () => {
+type CreateTaskFormProps = {
+    onSuccess?: () => void;
+}
+
+export const CreateTaskForm: React.FC<CreateTaskFormProps> = ({ onSuccess }) => {
+    const { mutate } = useCreateTask();
+
     const {
         register,
         handleSubmit,
         formState: { errors },
     } = useForm<CreateTaskSchema>({
         resolver: zodResolver(createTaskSchema),
+        defaultValues: {
+            completed: false,
+        },
     });
 
     const onSubmit = (data: CreateTaskSchema) => {
-        console.log("Form submitted:", data);
+        mutate(data, {
+            onSuccess: () => {
+                onSuccess?.();
+            },
+        });
     };
 
     return (
@@ -83,6 +97,18 @@ export const CreateTaskForm = () => {
                         {errors.priority.message}
                     </p>
                 )}
+            </div>
+
+            <div className="flex items-center gap-2">
+                <input
+                    id="completed"
+                    type="checkbox"
+                    {...register("completed")}
+                    className="w-4 h-4 rounded border-[var(--color-border)] bg-transparent focus:ring-[var(--color-primary)] focus:ring-2"
+                />
+                <label htmlFor="completed" className="flex items-center gap-2 font-semibold text-white cursor-pointer">
+                    Completed
+                </label>
             </div>
 
             <button
