@@ -3,7 +3,6 @@ import { Check, X, AlertCircle, ArrowUp, ArrowRight } from "lucide-react";
 import type { Task } from "../types/task";
 import { formatDate } from "./date-formatter";
 import { Dropdown } from "../components/ui/dropdown";
-
 const actionOptions = [
   { value: "Edit", label: "Edit" },
   { value: "Delete", label: "Delete" },
@@ -11,7 +10,7 @@ const actionOptions = [
 
 const columnHelper = createColumnHelper<Task>();
 
-export const columns = [
+export const createColumns = (onEdit: (task: Task) => void) => [
   columnHelper.accessor("title", {
     header: "Title",
     cell: (info) => info.getValue(),
@@ -49,14 +48,14 @@ export const columns = [
         priority === "High"
           ? AlertCircle
           : priority === "Medium"
-            ? ArrowUp
-            : ArrowRight;
+          ? ArrowUp
+          : ArrowRight;
       const colorClass =
         priority === "High"
           ? "bg-red-500"
           : priority === "Medium"
-            ? "bg-yellow-500"
-            : "bg-green-500";
+          ? "bg-yellow-500"
+          : "bg-green-500";
 
       return (
         <span
@@ -77,13 +76,11 @@ export const columns = [
   columnHelper.display({
     id: "actions",
     cell: (info) => {
+      const task = info.row.original;
+
       const handleAction = (action: string) => {
-        const task = info.row.original;
-        if (action === "Edit") {
-          console.log("Edit task", task);
-        } else if (action === "Delete") {
-          console.log("Delete task", task);
-        }
+        if (action === "Edit") onEdit(task);
+        if (action === "Delete") console.log("Delete task", task);
       };
 
       return (
@@ -92,7 +89,7 @@ export const columns = [
             value=""
             onChange={handleAction}
             options={actionOptions}
-            placeholder="..."
+            placeholder="⋮"
           />
         </div>
       );

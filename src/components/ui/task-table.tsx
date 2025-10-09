@@ -1,8 +1,13 @@
 import { flexRender } from "@tanstack/react-table";
 import { useTasksTable } from "../../hooks/react-table/use-tasks-table";
+import type { Task } from '../../types/task';
 
-export const TaskTable = () => {
-  const { table, isLoading, isError } = useTasksTable();
+type TaskTableProps = {
+  onEdit: (task: Task) => void,
+}
+
+export const TaskTable:React.FC<TaskTableProps> = ({onEdit}) => {
+  const { table, isLoading, isError } = useTasksTable(onEdit);
 
   if (isLoading) return <div>Loading...</div>;
   if (isError) return <div>Error loading tasks</div>;
