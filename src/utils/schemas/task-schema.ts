@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const createTaskSchema = z.object({
+export const taskSchema = z.object({
   title: z
     .string()
     .nonempty({ message: "Title is required" })
@@ -15,4 +15,4 @@ export const createTaskSchema = z.object({
   completed: z.boolean(),
 });
 
-export type CreateTaskSchema = z.infer<typeof createTaskSchema>;
+export type TaskSchema = z.infer<typeof taskSchema>;

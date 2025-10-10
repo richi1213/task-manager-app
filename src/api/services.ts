@@ -23,7 +23,7 @@ export async function getTask(id: number): Promise<Task> {
 
 export async function createTask(task: CreateTaskDto): Promise<Task> {
   try {
-    // await new Promise((resolve) => setTimeout(resolve, 2000));
+    // await new Promise((resolve) => setTimeout(resolve, 1000));
     const taskWithDefaults = {
       ...task,
       createdAt: new Date().toISOString(),
@@ -41,7 +41,8 @@ export async function updateTask(
   task: UpdateTaskDto,
 ): Promise<Task> {
   try {
-    const response = await apiClient.put<Task>(`/tasks/${id}`, task);
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    const response = await apiClient.patch<Task>(`/tasks/${id}`, task);
     return response.data;
   } catch (error) {
     console.error(`Failed to update task with id ${id}:`, error);
@@ -49,21 +50,9 @@ export async function updateTask(
   }
 }
 
-export async function patchTask(
-  id: number,
-  updates: Partial<UpdateTaskDto>,
-): Promise<Task> {
-  try {
-    const response = await apiClient.patch<Task>(`/tasks/${id}`, updates);
-    return response.data;
-  } catch (error) {
-    console.error(`Failed to patch task with id ${id}:`, error);
-    throw error;
-  }
-}
-
 export async function deleteTask(id: number): Promise<void> {
   try {
+    // await new Promise((resolve) => setTimeout(resolve, 1000));
     await apiClient.delete(`/tasks/${id}`);
   } catch (error) {
     console.error(`Failed to delete task with id ${id}:`, error);

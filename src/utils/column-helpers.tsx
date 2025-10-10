@@ -10,7 +10,10 @@ const actionOptions = [
 
 const columnHelper = createColumnHelper<Task>();
 
-export const createColumns = (onEdit: (task: Task) => void) => [
+export const createColumns = (
+  onEdit: (task: Task) => void,
+  onDelete: (task: Task) => void,
+) => [
   columnHelper.accessor("title", {
     header: "Title",
     cell: (info) => info.getValue(),
@@ -44,22 +47,23 @@ export const createColumns = (onEdit: (task: Task) => void) => [
     header: "Priority",
     cell: (info) => {
       const priority = info.getValue();
-      const Icon =
-        priority === "High"
-          ? AlertCircle
-          : priority === "Medium"
-          ? ArrowUp
-          : ArrowRight;
-      const colorClass =
-        priority === "High"
-          ? "bg-red-500"
-          : priority === "Medium"
-          ? "bg-yellow-500"
-          : "bg-green-500";
+      let Icon;
+      let colorClass;
+
+      if (priority === "High") {
+        Icon = AlertCircle;
+        colorClass = "bg-red-500";
+      } else if (priority === "Medium") {
+        Icon = ArrowUp;
+        colorClass = "bg-yellow-500";
+      } else {
+        Icon = ArrowRight;
+        colorClass = "bg-green-500";
+      }
 
       return (
         <span
-          className={`flex items-center gap-1 px-2 py-1 rounded text-white ${colorClass}`}
+          className={`flex items-center gap-1 px-1.5 py-1 rounded text-white ${colorClass}`}
         >
           <Icon className="h-4 w-4" />
           {priority}
@@ -80,7 +84,7 @@ export const createColumns = (onEdit: (task: Task) => void) => [
 
       const handleAction = (action: string) => {
         if (action === "Edit") onEdit(task);
-        if (action === "Delete") console.log("Delete task", task);
+        if (action === "Delete") onDelete(task);
       };
 
       return (

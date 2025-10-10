@@ -2,14 +2,17 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FileText, AlignLeft, Flag, Send } from "lucide-react";
 import {
-  createTaskSchema,
-  type CreateTaskSchema,
+  taskSchema,
+  type TaskSchema,
 } from "../../../utils/schemas/task-schema";
 import { useCreateTask } from "../../../hooks/react-query/mutations/use-create-task";
+import { useUpdateTask } from "../../../hooks/react-query/mutations/use-update-task";
 import { Dropdown } from "../dropdown";
+import type { Task } from "../../../types/task";
 
-type CreateTaskFormProps = {
+type TaskFormProps = {
   onSuccess?: () => void;
+  defaultValues?: Task;
 };
 
 const priorityOptions = [
@@ -18,28 +21,46 @@ const priorityOptions = [
   { value: "High", label: "High" },
 ];
 
-export const CreateTaskForm: React.FC<CreateTaskFormProps> = ({
+export const TaskForm: React.FC<TaskFormProps> = ({
   onSuccess,
+  defaultValues,
 }) => {
-  const { mutate, isSuccess } = useCreateTask();
+  const isEditMode = !!defaultValues;
+  const { mutate: createTask } = useCreateTask(onSuccess);
+  const { mutate: updateTask } = useUpdateTask(onSuccess);
+
+  const getDefaultValues = () => {
+    if (defaultValues) {
+      return {
+        title: defaultValues.title,
+        description: defaultValues.description,
+        priority: defaultValues.priority,
+        completed: defaultValues.completed,
+      };
+    }
+    return {
+      completed: false,
+    };
+  };
 
   const {
     register,
     handleSubmit,
     control,
     formState: { errors },
-  } = useForm<CreateTaskSchema>({
-    resolver: zodResolver(createTaskSchema),
-    defaultValues: {
-      completed: false,
-    },
+  } = useForm<TaskSchema>({
+    resolver: zodResolver(taskSchema),
+    defaultValues: getDefaultValues(),
   });
 
-  const onSubmit = (data: CreateTaskSchema) => {
-    mutate(data);
+  const onSubmit = (data: TaskSchema) => {
+    if (isEditMode && defaultValues) {
+      updateTask({ id: defaultValues.id, taskData: data });
+    } else {
+      createTask(data);
+    }
   };
 
-  if (isSuccess) onSuccess?.();
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -97,7 +118,7 @@ export const CreateTaskForm: React.FC<CreateTaskFormProps> = ({
           control={control}
           render={({ field }) => (
             <Dropdown
-              value={field.value || ""}
+              value={field.value ? field.value : ""}
               onChange={field.onChange}
               options={priorityOptions}
               placeholder="Select priority"
@@ -130,7 +151,7 @@ export const CreateTaskForm: React.FC<CreateTaskFormProps> = ({
         className="mt-4 flex items-center justify-center gap-2 bg-[var(--color-primary)] text-white font-semibold py-2 px-4 rounded-md hover:bg-[var(--color-primary-dark)] transition"
       >
         <Send className="h-4 w-4" />
-        Create Task
+        {isEditMode ? "Update Task" : "Create Task"}
       </button>
     </form>
   );

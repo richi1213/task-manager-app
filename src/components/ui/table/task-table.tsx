@@ -1,13 +1,32 @@
 import { flexRender } from "@tanstack/react-table";
-import { useTasksTable } from "../../hooks/react-table/use-tasks-table";
-import type { Task } from '../../types/task';
+import { useTasksTable } from "../../../hooks/react-table/use-tasks-table";
+import type { Task } from "../../../types/task";
+
+type SortOrder = "asc" | "desc" | null;
+type SortField = "createdAt" | "priority" | "completed" | null;
 
 type TaskTableProps = {
-  onEdit: (task: Task) => void,
-}
+  onEdit: (task: Task) => void;
+  onDelete: (task: Task) => void;
+  searchValue?: string;
+  sortField?: SortField;
+  sortOrder?: SortOrder;
+};
 
-export const TaskTable:React.FC<TaskTableProps> = ({onEdit}) => {
-  const { table, isLoading, isError } = useTasksTable(onEdit);
+export const TaskTable: React.FC<TaskTableProps> = ({
+  onEdit,
+  onDelete,
+  searchValue,
+  sortField,
+  sortOrder,
+}) => {
+  const { table, isLoading, isError } = useTasksTable(
+    onEdit,
+    onDelete,
+    searchValue,
+    sortField,
+    sortOrder,
+  );
 
   if (isLoading) return <div>Loading...</div>;
   if (isError) return <div>Error loading tasks</div>;

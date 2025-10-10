@@ -2,9 +2,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "../../../enums/query-keys";
 import { createTask } from "../../../api/services";
 import type { CreateTaskDto, Task } from "../../../types/task";
+import { useToast } from "../../../context/toast-context";
 
-export const useCreateTask = () => {
+export const useCreateTask = (onSuccess?: () => void) => {
   const queryClient = useQueryClient();
+  const { showToast } = useToast();
 
   return useMutation({
     mutationFn: (taskData: CreateTaskDto) => createTask(taskData),
@@ -38,6 +40,12 @@ export const useCreateTask = () => {
       if (context?.previousTasks) {
         queryClient.setQueryData([QUERY_KEYS.TASKS], context.previousTasks);
       }
+      showToast("Failed to create task. Please try again.", "error");
+    },
+
+    onSuccess: () => {
+      showToast("Task created successfully!", "success");
+      onSuccess?.();
     },
 
     onSettled: () => {

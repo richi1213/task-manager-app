@@ -2,30 +2,35 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { SearchBar } from "./search-bar";
 import { SortButton } from "./sort-button";
-import { Modal } from "./modal";
-import { CreateTaskForm } from "./forms/create-task-form";
+import { Modal } from "../modal";
+import { TaskForm } from "../form/task-form";
 
 type SortOrder = "asc" | "desc" | null;
+type SortField = "createdAt" | "priority" | "completed" | null;
 
-export const TopPanel = () => {
-  const [searchValue, setSearchValue] = useState("");
+type TopPanelProps = {
+  searchValue: string;
+  onSearchChange: (value: string) => void;
+  onSortChange: (field: SortField, order: SortOrder) => void;
+};
+
+export const TopPanel = ({
+  searchValue,
+  onSearchChange,
+  onSortChange,
+}: TopPanelProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleSort = (order: SortOrder) => {
-    console.log("Sort order:", order);
-    // TODO: Implement sorting logic
-  };
 
   return (
     <>
       <div className="flex items-center gap-4 mb-6">
         <SearchBar
           value={searchValue}
-          onChange={setSearchValue}
+          onChange={onSearchChange}
           placeholder="Search tasks..."
         />
 
-        <SortButton onSort={handleSort} label="Sort" />
+        <SortButton onSort={onSortChange} />
 
         <button
           onClick={() => setIsModalOpen(true)}
@@ -41,7 +46,7 @@ export const TopPanel = () => {
         onClose={() => setIsModalOpen(false)}
         title="Create New Task"
       >
-        <CreateTaskForm onSuccess={() => setIsModalOpen(false)} />
+        <TaskForm onSuccess={() => setIsModalOpen(false)} />
       </Modal>
     </>
   );
